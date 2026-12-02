@@ -79,11 +79,6 @@ Modify the server.js for server start as follows
 ```javascript
     if (process.env.NODE_ENV === "production") {
 
-      // app.listen(PORT, () => {
-      //   console.log(`Server is running on http://localhost:${PORT}`);
-      //   console.log("Press Ctrl+C to stop");
-      // });
-
       app.listen(PORT, "0.0.0.0", () => {
         console.log(`Server is running on ${PORT}`);
         console.log("Press Ctrl+C to stop");
@@ -149,7 +144,7 @@ https://localhost:9000/employees
 
 Open a second terminal.
 
-Navigate to the React application.
+Navigate to the Next.js application.
 
 ```bash
 cd frontend
@@ -161,7 +156,7 @@ Install dependencies:
 npm install
 ```
 
-Start React:
+Start App:
 
 ```bash
 npm run dev
@@ -170,7 +165,7 @@ npm run dev
 Verify:
 
 ```text
-✓ React loads successfully
+✓ Frontend loads successfully
 ✓ Forms work correctly
 ✓ API requests succeed
 ✓ CRUD operations function properly
@@ -446,7 +441,7 @@ Navigate to:
 https://render.com
 ```
 
-Login using GitHub.
+**Login using GitHub.**
 
 ---
 
@@ -561,7 +556,7 @@ Frontend must use the deployed API.
 
 ## Create Frontend Environment File If Not Already Done So
 
-.env file:
+.env.local file:
 
 ```text
 frontend/.env.local
@@ -583,6 +578,7 @@ Example:
 
 ```javascript
 import { employeeService } from "@/app/services/employeeService";
+```
 
 ---
 
@@ -623,14 +619,14 @@ Commit and push.
 ```bash
 git add .
 git commit -m "Configure CORS"
-git push
+git push origin main
 ```
 
 Render automatically redeploys.
 
 ---
 
-# Part 9: Deploy React Frontend to Render
+# Part 9: Deploy Next.js Frontend to Render
 
 Navigate to Render dashboard.
 
@@ -638,7 +634,7 @@ Select:
 
 ```text
 New +
-→ Static Site
+→ Web Service
 ```
 
 Choose repository.
@@ -647,12 +643,12 @@ Choose repository.
 
 ## Configure Build Settings
 
-If React is inside client folder:
+If app is inside frontend folder:
 
 Root Directory:
 
 ```text
-client
+frontend
 ```
 
 Build Command:
@@ -661,28 +657,20 @@ Build Command:
 npm install && npm run build
 ```
 
-For Vite:
+Start Command:
 
-Publish Directory:
-
-```text
-dist
-```
-
-For Create React App:
-
-```text
-build
+```bas
+npm start
 ```
 
 ---
 
 ## Configure Environment Variables
 
-For Vite applications:
+For Next.js app:
 
 ```env
-VITE_API_URL=https://taskmanager-api.onrender.com/api
+NEXT_PUBLIC_API_URL=https://taskmanager-api.onrender.com/api
 ```
 
 Add through:
@@ -700,7 +688,7 @@ on Render.
 Click:
 
 ```text
-Create Static Site
+Deploy Web Service
 ```
 
 Example frontend URL:
@@ -804,18 +792,18 @@ must contain the correct values.
 
 ---
 
-## Problem 4: React Cannot Reach API
+## Problem 4: Next.js Cannot Reach API
 
 Verify:
 
 ```env
-VITE_API_URL
+NEXT_PUBLIC_API_URL
 ```
 
 matches:
 
 ```text
-https://taskmanager-api.onrender.com/api
+your_backend_url
 ```
 
 ---
